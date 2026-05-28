@@ -25,9 +25,9 @@ describe("MenuItemRuntime", () => {
 	it("exposes UI state derived from the menu item", () => {
 		const runtime = MenuItemRuntime.fromRaw(menuTemRawMock);
 
-		assert.equal(runtime.id, "timer-fpr2");
-		assert.equal(runtime.text, "Timer FPR2");
-		assert.equal(runtime.isFolder, false);
+		assert.equal(runtime.model.id, "timer-fpr2");
+		assert.equal(runtime.model.text, "Timer FPR2");
+		assert.equal(runtime.model.isFolder, false);
 		assert.equal(runtime.hasChildren, true);
 		assert.equal(runtime.isTable, true);
 		assert.deepEqual(runtime.primaryKeyColumns, ["codef"]);

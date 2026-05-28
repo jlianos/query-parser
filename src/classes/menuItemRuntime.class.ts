@@ -17,18 +17,6 @@ export class MenuItemRuntime {
 		return new MenuItemRuntime(transformMenuItemModel(raw));
 	}
 
-	get id(): string {
-		return this.menuItem.id;
-	}
-
-	get text(): string {
-		return this.menuItem.text;
-	}
-
-	get isFolder(): boolean {
-		return this.menuItem.isFolder;
-	}
-
 	get hasChildren(): boolean {
 		return this.menuItem.items.length > 0;
 	}
