@@ -1,5 +1,5 @@
-import type { HandlerKind } from "./handlerKind.model";
-import type { SqlQuery } from "./sqlQuery.model";
+import type { HandlerKind } from "./handlerKind.model.ts";
+import type { SqlQuery } from "./sqlQuery.model.ts";
 
 export type QueryHandler = {
 	type: Extract<HandlerKind, "query">;
