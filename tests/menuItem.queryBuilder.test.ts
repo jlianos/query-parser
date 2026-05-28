@@ -4,7 +4,7 @@ import { menuTemRawMock } from "../mock-data/menuItem.mock.ts";
 import { menuItemFieldValuesMock } from "../mock-data/menuItemFieldValues.mock.ts";
 import type { MenuItemModel } from "../src/models/menu-item-models/index.ts";
 import { buildMenuItemQuery } from "../src/utils/menuItem.queryBuilder.ts";
-import { transformMenuItemModel } from "../src/utils/menuItem.transformer.ts";
+import { transformMenuItemModel } from "../src/utils/menuItem.reviver.ts";
 
 describe("buildMenuItemQuery", () => {
 	it("uses configured string queries and only replaces placeholders", async () => {

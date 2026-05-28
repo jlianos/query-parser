@@ -10,5 +10,6 @@ export type CriteriaOperator =
 	| "startsWith"
 	| "endsWith"
 	| "between"
+	| "notBetween"
 	| "in"
 	| "notIn";

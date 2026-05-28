@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { menuTemRawMock } from "../mock-data/menuItem.mock.ts";
 import { createMenuItemFields } from "../src/utils/menuItem.fields.ts";
-import { transformMenuItemModel } from "../src/utils/menuItem.transformer.ts";
+import { transformMenuItemModel } from "../src/utils/menuItem.reviver.ts";
 
 describe("createMenuItemFields", () => {
 	it("creates criteria, insert, and update sections from a menu item", () => {
