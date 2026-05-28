@@ -1,12 +1,16 @@
 import type {
+	DeleteInput,
 	Handler,
+	InsertInput,
 	MaybePromise,
 	MenuItemModel,
 	MenuItemParams,
+	MutationOutput,
 	SelectInput,
 	SelectOutput,
 	TableColumnParams,
 	TableScreenParams,
+	UpdateInput,
 } from "../models/menu-item-models/index.ts";
 import type {
 	HandlerRaw,
@@ -24,14 +28,14 @@ export const transformMenuItemModel = (raw: MenuItemModelRaw): MenuItemModel => 
 		iconColor: raw.iconColor,
 		isFolder: raw.isFolder,
 		items: raw.items.map(transformMenuItemModel),
-		params: raw.params ? transformMenuItemParams(raw.params) : undefined,
+		...(raw.params ? { params: transformMenuItemParams(raw.params) } : {}),
 	};
 };
 
 const transformMenuItemParams = (raw: MenuItemParamsRaw): MenuItemParams => {
 	return {
 		screenType: raw.screenType,
-		tableParams: raw.tableParams ? transformTableScreenParams(raw.tableParams) : undefined,
+		...(raw.tableParams ? { tableParams: transformTableScreenParams(raw.tableParams) } : {}),
 	};
 };
 
@@ -41,44 +45,54 @@ const transformTableScreenParams = (raw: TableScreenParamsRaw): TableScreenParam
 
 		columns: raw.columns.map(transformTableColumnParams),
 
-		handlers: raw.handlers
+		...(raw.handlers
 			? {
-					select: raw.handlers.select ? transformHandler<SelectInput, SelectOutput>(raw.handlers.select) : undefined,
-
-					insert: raw.handlers.insert ? transformHandler(raw.handlers.insert) : undefined,
-
-					update: raw.handlers.update ? transformHandler(raw.handlers.update) : undefined,
-
-					delete: raw.handlers.delete ? transformHandler(raw.handlers.delete) : undefined,
+					handlers: {
+						...(raw.handlers.select
+							? { select: transformHandler<SelectInput, SelectOutput>(raw.handlers.select) }
+							: {}),
+						...(raw.handlers.insert
+							? { insert: transformHandler<InsertInput, MutationOutput>(raw.handlers.insert) }
+							: {}),
+						...(raw.handlers.update
+							? { update: transformHandler<UpdateInput, MutationOutput>(raw.handlers.update) }
+							: {}),
+						...(raw.handlers.delete
+							? { delete: transformHandler<DeleteInput, MutationOutput>(raw.handlers.delete) }
+							: {}),
+					},
 				}
-			: undefined,
+			: {}),
 
-		permissions: raw.permissions,
+		...(raw.permissions ? { permissions: raw.permissions } : {}),
 	};
 };
 
 const transformTableColumnParams = (raw: TableColumnParamsRaw): TableColumnParams => {
 	return {
 		name: raw.name,
-		label: raw.label,
 		type: raw.type,
 
-		primaryKey: raw.primaryKey,
+		...(raw.label !== undefined ? { label: raw.label } : {}),
 
-		visible: raw.visible,
-		sortable: raw.sortable,
-		filterable: raw.filterable,
+		...(raw.primaryKey !== undefined ? { primaryKey: raw.primaryKey } : {}),
 
-		retrieve: raw.retrieve,
-		insert: raw.insert,
-		update: raw.update,
+		...(raw.visible !== undefined ? { visible: raw.visible } : {}),
+		...(raw.sortable !== undefined ? { sortable: raw.sortable } : {}),
+		...(raw.filterable !== undefined ? { filterable: raw.filterable } : {}),
 
-		lookup: raw.lookup
+		...(raw.retrieve ? { retrieve: raw.retrieve } : {}),
+		...(raw.insert ? { insert: raw.insert } : {}),
+		...(raw.update ? { update: raw.update } : {}),
+
+		...(raw.lookup
 			? {
-					enabled: raw.lookup.enabled,
-					handler: raw.lookup.handler ? transformHandler<SelectInput, SelectOutput>(raw.lookup.handler) : undefined,
+					lookup: {
+						...(raw.lookup.enabled !== undefined ? { enabled: raw.lookup.enabled } : {}),
+						...(raw.lookup.handler ? { handler: transformHandler<SelectInput, SelectOutput>(raw.lookup.handler) } : {}),
+					},
 				}
-			: undefined,
+			: {}),
 	};
 };
 
@@ -93,13 +107,13 @@ const transformHandler = <Input, Output>(raw: HandlerRaw): Handler<Input, Output
 		case "queryFactory":
 			return {
 				type: "queryFactory",
-				resolve: buildFunction<(input: Input) => MaybePromise<string>>(raw.resolve),
+				resolve: compileRawHandler<(input: Input) => MaybePromise<string>>(raw.resolve),
 			};
 
 		case "dataFactory":
 			return {
 				type: "dataFactory",
-				resolve: buildFunction<(input: Input) => MaybePromise<Output>>(raw.resolve),
+				resolve: compileRawHandler<(input: Input) => MaybePromise<Output>>(raw.resolve),
 			};
 
 		default:
@@ -107,6 +121,16 @@ const transformHandler = <Input, Output>(raw: HandlerRaw): Handler<Input, Output
 	}
 };
 
-const buildFunction = <T extends Function>(source: string): T => {
-	return new Function(`return (${source})`)() as T;
+const compileRawHandler = <T extends (...args: never[]) => unknown>(source: string): T => {
+	try {
+		const compiled = new Function(`return (${source})`)();
+
+		if (typeof compiled !== "function") {
+			throw new Error("Raw handler source must evaluate to a function");
+		}
+
+		return compiled as T;
+	} catch (error) {
+		throw new Error("Failed to compile raw handler source", { cause: error });
+	}
 };
