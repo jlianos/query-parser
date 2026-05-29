@@ -17,10 +17,6 @@ export class MenuItemRuntime {
 		return new MenuItemRuntime(transformMenuItemModel(raw));
 	}
 
-	get hasChildren(): boolean {
-		return this.menuItem.items.length > 0;
-	}
-
 	get isTable(): boolean {
 		return this.menuItem.params?.screenType === "table" && this.tableParams !== undefined;
 	}
@@ -69,26 +65,6 @@ export class MenuItemRuntime {
 
 	getFields(): MenuItemFields {
 		return this.fields;
-	}
-
-	getChildren(): MenuItemRuntime[] {
-		return this.menuItem.items.map((item) => new MenuItemRuntime(item));
-	}
-
-	findById(id: string): MenuItemRuntime | undefined {
-		if (this.menuItem.id === id) {
-			return this;
-		}
-
-		for (const child of this.getChildren()) {
-			const match = child.findById(id);
-
-			if (match) {
-				return match;
-			}
-		}
-
-		return undefined;
 	}
 
 	toRaw(): MenuItemModelRaw {

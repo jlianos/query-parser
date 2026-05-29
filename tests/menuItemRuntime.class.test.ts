@@ -28,7 +28,6 @@ describe("MenuItemRuntime", () => {
 		assert.equal(runtime.model.id, "timer-fpr2");
 		assert.equal(runtime.model.text, "Timer FPR2");
 		assert.equal(runtime.model.isFolder, false);
-		assert.equal(runtime.hasChildren, true);
 		assert.equal(runtime.isTable, true);
 		assert.deepEqual(runtime.primaryKeyColumns, ["codef"]);
 		assert.equal(runtime.hasPrimaryKey, true);
@@ -53,14 +52,6 @@ describe("MenuItemRuntime", () => {
 		assert.equal(runtime.canInsert, true);
 		assert.equal(runtime.canUpdate, false);
 		assert.equal(runtime.canDelete, false);
-	});
-
-	it("finds nested menu items by id", () => {
-		const runtime = MenuItemRuntime.fromRaw(menuTemRawMock);
-		const child = runtime.findById("timer-fpr2-active-staff");
-
-		assert.equal(child?.model.text, "Active Staff");
-		assert.equal(child?.tableParams?.name, "timer_fpr2_active_staff");
 	});
 
 	it("builds queries through convenience methods", async () => {
