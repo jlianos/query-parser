@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { menuTemRawMock } from "../mock-data/menuItem.mock.ts";
-import { menuItemFieldValuesMock } from "../mock-data/menuItemFieldValues.mock.ts";
-import { MenuItemRuntime } from "../src/classes/menuItemRuntime.class.ts";
+import { menuTemRawMock } from "../mock-data/menuItem.mock";
+import { menuItemFieldValuesMock } from "../mock-data/menuItemFieldValues.mock";
+import { MenuItemRuntime } from "../src/classes/menuItemRuntime.class";
 
 describe("MenuItemRuntime", () => {
 	it("creates a runtime wrapper from raw menu item data", () => {

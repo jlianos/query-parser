@@ -1,5 +1,5 @@
-import type { HandlerRaw } from "./handler.raw.model.ts";
-import type { TableColumnParamsRaw } from "./tableColumnParams.raw.model.ts";
+import type { HandlerRaw } from "./handler.raw.model";
+import type { TableColumnParamsRaw } from "./tableColumnParams.raw.model";
 
 export type TableScreenParamsRaw = {
 	name: string;

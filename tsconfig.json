@@ -7,9 +7,10 @@
 
 		// Environment Settings
 		// See also https://aka.ms/tsconfig/module
-		"module": "nodenext",
+		"module": "es2022",
 		"target": "esnext",
-		"allowImportingTsExtensions": true,
+		"allowImportingTsExtensions": false,
+		"moduleResolution": "bundler",
 		// For nodejs:
 		"lib": ["esnext"],
 		"types": ["node"],

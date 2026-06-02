@@ -3,7 +3,7 @@ import type {
 	MenuItemModel,
 	TableColumnParams,
 	TableColumnType,
-} from "../models/menu-item-models/index.ts";
+} from "../models/menu-item-models/index";
 
 type FieldValue = string | number | boolean | Array<string | number | boolean>;
 

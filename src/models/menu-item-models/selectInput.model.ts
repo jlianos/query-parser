@@ -1,4 +1,4 @@
-import type { Criteria } from "./criteria.model.ts";
+import type { Criteria } from "./criteria.model";
 
 export type SelectInput = {
 	criteria: Criteria;

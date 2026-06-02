@@ -1,4 +1,4 @@
-import type { MenuItemModelRaw } from "../src/models/menu-item-raw-models/index.ts";
+import type { MenuItemModelRaw } from "../src/models/menu-item-raw-models/index";
 
 export const menuTemRawMock: MenuItemModelRaw = {
 	id: "timer-fpr2",

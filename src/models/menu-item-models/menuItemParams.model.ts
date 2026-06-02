@@ -1,5 +1,5 @@
-import type { ScreenType } from "./screenType.model.ts";
-import type { TableScreenParams } from "./tableScreenParams.model.ts";
+import type { ScreenType } from "./screenType.model";
+import type { TableScreenParams } from "./tableScreenParams.model";
 
 export type MenuItemParams = {
 	screenType: ScreenType;

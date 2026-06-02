@@ -1,6 +1,6 @@
-import type { CriteriaOperator } from "./criteriaOperator.raw.model.ts";
-import type { DynamicLookupHandlerRaw } from "./dynamicLookupHandler.raw.model.ts";
-import type { TableColumnType } from "./tableColumnType.raw.model.ts";
+import type { CriteriaOperator } from "./criteriaOperator.raw.model";
+import type { DynamicLookupHandlerRaw } from "./dynamicLookupHandler.raw.model";
+import type { TableColumnType } from "./tableColumnType.raw.model";
 
 export type TableColumnParamsRaw = {
 	name: string;

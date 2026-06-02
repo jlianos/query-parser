@@ -11,14 +11,14 @@ import type {
 	TableColumnParams,
 	TableScreenParams,
 	UpdateInput,
-} from "../models/menu-item-models/index.ts";
+} from "../models/menu-item-models/index";
 import type {
 	HandlerRaw,
 	MenuItemModelRaw,
 	MenuItemParamsRaw,
 	TableColumnParamsRaw,
 	TableScreenParamsRaw,
-} from "../models/menu-item-raw-models/index.ts";
+} from "../models/menu-item-raw-models/index";
 
 export const transformMenuItemModel = (raw: MenuItemModelRaw): MenuItemModel => {
 	return {

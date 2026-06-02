@@ -1,5 +1,5 @@
-import type { PrimaryKey, Row, Scalar, SelectInput } from "../models/menu-item-models/index.ts";
-import type { SubmittedFields } from "./menuItem.queryBuilder.types.ts";
+import type { PrimaryKey, Row, Scalar, SelectInput } from "../models/menu-item-models/index";
+import type { SubmittedFields } from "./menuItem.queryBuilder.types";
 
 export const unwrapSubmittedFields = (fields: SubmittedFields): SelectInput["criteria"] => {
 	return Object.fromEntries(Object.entries(fields).map(([name, field]) => [name, field.value]));

@@ -1,4 +1,4 @@
-import type { PrimaryKey } from "./primaryKey.model.ts";
+import type { PrimaryKey } from "./primaryKey.model";
 
 export type DeleteInput = {
 	key: PrimaryKey;

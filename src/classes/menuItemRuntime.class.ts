@@ -1,10 +1,10 @@
-import type { MenuItemModel, TableScreenParams } from "../models/menu-item-models/index.ts";
-import type { MenuItemModelRaw } from "../models/menu-item-raw-models/index.ts";
-import { createMenuItemFields, type MenuItemFields } from "../utils/menuItem.fields.ts";
-import { buildMenuItemQuery } from "../utils/menuItem.queryBuilder.ts";
-import type { SubmittedFields } from "../utils/menuItem.queryBuilder.types.ts";
-import { replaceMenuItemModel } from "../utils/menuItem.replacer.ts";
-import { transformMenuItemModel } from "../utils/menuItem.reviver.ts";
+import type { MenuItemModel, TableScreenParams } from "../models/menu-item-models/index";
+import type { MenuItemModelRaw } from "../models/menu-item-raw-models/index";
+import { createMenuItemFields, type MenuItemFields } from "../utils/menuItem.fields";
+import { buildMenuItemQuery } from "../utils/menuItem.queryBuilder";
+import type { SubmittedFields } from "../utils/menuItem.queryBuilder.types";
+import { replaceMenuItemModel } from "../utils/menuItem.replacer";
+import { transformMenuItemModel } from "../utils/menuItem.reviver";
 
 export class MenuItemRuntime {
 	private readonly fields: MenuItemFields;

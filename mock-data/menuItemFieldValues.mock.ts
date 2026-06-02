@@ -1,4 +1,4 @@
-import type { CriteriaOperator, Scalar } from "../src/models/menu-item-models/index.ts";
+import type { CriteriaOperator, Scalar } from "../src/models/menu-item-models/index";
 
 type FieldValue = Scalar | Scalar[];
 

@@ -1,5 +1,5 @@
-import type { PrimaryKey } from "./primaryKey.model.ts";
-import type { Row } from "./row.model.ts";
+import type { PrimaryKey } from "./primaryKey.model";
+import type { Row } from "./row.model";
 
 export type UpdateInput = {
 	key: PrimaryKey;

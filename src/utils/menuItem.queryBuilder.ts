@@ -1,7 +1,7 @@
-import type { Handler } from "../models/menu-item-models/index.ts";
-import type { MenuItemQueryBuildInput, SubmittedFields, SubmittedFieldValue } from "./menuItem.queryBuilder.types.ts";
-import { buildDeleteSql, buildInsertSql, buildSelectSql, buildUpdateSql } from "./menuItem.sqlStatements.ts";
-import { replaceSqlPlaceholders, unwrapSubmittedFields, unwrapSubmittedScalarFields } from "./menuItem.sqlValues.ts";
+import type { Handler } from "../models/menu-item-models/index";
+import type { MenuItemQueryBuildInput, SubmittedFields, SubmittedFieldValue } from "./menuItem.queryBuilder.types";
+import { buildDeleteSql, buildInsertSql, buildSelectSql, buildUpdateSql } from "./menuItem.sqlStatements";
+import { replaceSqlPlaceholders, unwrapSubmittedFields, unwrapSubmittedScalarFields } from "./menuItem.sqlValues";
 
 export type { MenuItemQueryBuildInput, SubmittedFields, SubmittedFieldValue };
 

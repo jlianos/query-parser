@@ -1,10 +1,10 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { menuTemRawMock } from "../mock-data/menuItem.mock.ts";
-import { menuItemFieldValuesMock } from "../mock-data/menuItemFieldValues.mock.ts";
-import type { MenuItemModel } from "../src/models/menu-item-models/index.ts";
-import { buildMenuItemQuery } from "../src/utils/menuItem.queryBuilder.ts";
-import { transformMenuItemModel } from "../src/utils/menuItem.reviver.ts";
+import { menuTemRawMock } from "../mock-data/menuItem.mock";
+import { menuItemFieldValuesMock } from "../mock-data/menuItemFieldValues.mock";
+import type { MenuItemModel } from "../src/models/menu-item-models/index";
+import { buildMenuItemQuery } from "../src/utils/menuItem.queryBuilder";
+import { transformMenuItemModel } from "../src/utils/menuItem.reviver";
 
 describe("buildMenuItemQuery", () => {
 	it("uses configured string queries and only replaces placeholders", async () => {

@@ -1,7 +1,7 @@
-import type { TableScreenParams } from "../models/menu-item-models/index.ts";
-import type { SubmittedFields } from "./menuItem.queryBuilder.types.ts";
-import { buildWhereClause } from "./menuItem.sqlConditions.ts";
-import { formatSqlValue } from "./menuItem.sqlValues.ts";
+import type { TableScreenParams } from "../models/menu-item-models/index";
+import type { SubmittedFields } from "./menuItem.queryBuilder.types";
+import { buildWhereClause } from "./menuItem.sqlConditions";
+import { formatSqlValue } from "./menuItem.sqlValues";
 
 export const buildSelectSql = (tableParams: TableScreenParams, criteria: SubmittedFields): string => {
 	const columnNames = tableParams.columns

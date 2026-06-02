@@ -1,8 +1,8 @@
-import type { DeleteHandler } from "./deleteHandler.model.ts";
-import type { InsertHandler } from "./insertHandler.model.ts";
-import type { SelectHandler } from "./selectHandler.model.ts";
-import type { TableColumnParams } from "./tableColumnParams.model.ts";
-import type { UpdateHandler } from "./updateHandler.model.ts";
+import type { DeleteHandler } from "./deleteHandler.model";
+import type { InsertHandler } from "./insertHandler.model";
+import type { SelectHandler } from "./selectHandler.model";
+import type { TableColumnParams } from "./tableColumnParams.model";
+import type { UpdateHandler } from "./updateHandler.model";
 
 export type TableScreenParams = {
 	name: string;

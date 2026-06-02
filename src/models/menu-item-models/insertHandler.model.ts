@@ -1,5 +1,5 @@
-import type { Handler } from "./handler.model.ts";
-import type { InsertInput } from "./insertInput.model.ts";
-import type { MutationOutput } from "./mutationOutput.model.ts";
+import type { Handler } from "./handler.model";
+import type { InsertInput } from "./insertInput.model";
+import type { MutationOutput } from "./mutationOutput.model";
 
 export type InsertHandler = Handler<InsertInput, MutationOutput>;

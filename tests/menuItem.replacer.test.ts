@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { menuTemRawMock } from "../mock-data/menuItem.mock.ts";
-import { replaceMenuItemModel } from "../src/utils/menuItem.replacer.ts";
-import { transformMenuItemModel } from "../src/utils/menuItem.reviver.ts";
+import { menuTemRawMock } from "../mock-data/menuItem.mock";
+import { replaceMenuItemModel } from "../src/utils/menuItem.replacer";
+import { transformMenuItemModel } from "../src/utils/menuItem.reviver";
 
 describe("replaceMenuItemModel", () => {
 	it("turns a runtime menu item back into raw JSON-safe data", () => {

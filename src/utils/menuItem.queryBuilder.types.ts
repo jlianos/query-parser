@@ -1,4 +1,4 @@
-import type { CriteriaOperator, MenuItemModel, Scalar } from "../models/menu-item-models/index.ts";
+import type { CriteriaOperator, MenuItemModel, Scalar } from "../models/menu-item-models/index";
 
 export type SubmittedFieldValue = {
 	operator: CriteriaOperator;

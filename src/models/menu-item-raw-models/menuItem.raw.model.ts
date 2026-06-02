@@ -1,4 +1,4 @@
-import type { MenuItemParamsRaw } from "./menuItemParams.raw.model.ts";
+import type { MenuItemParamsRaw } from "./menuItemParams.raw.model";
 
 export type MenuItemModelRaw = {
 	id: string;

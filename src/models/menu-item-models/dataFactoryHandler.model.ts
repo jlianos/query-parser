@@ -1,5 +1,5 @@
-import type { HandlerKind } from "./handlerKind.model.ts";
-import type { MaybePromise } from "./maybePromise.model.ts";
+import type { HandlerKind } from "./handlerKind.model";
+import type { MaybePromise } from "./maybePromise.model";
 
 export type DataFactoryHandler<Input, Output> = {
 	type: Extract<HandlerKind, "dataFactory">;

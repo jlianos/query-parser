@@ -1,5 +1,5 @@
-import type { SubmittedFields, SubmittedFieldValue } from "./menuItem.queryBuilder.types.ts";
-import { assertSingleValue, formatBetweenValue, formatSqlValue, formatSqlValueList } from "./menuItem.sqlValues.ts";
+import type { SubmittedFields, SubmittedFieldValue } from "./menuItem.queryBuilder.types";
+import { assertSingleValue, formatBetweenValue, formatSqlValue, formatSqlValueList } from "./menuItem.sqlValues";
 
 export const buildWhereClause = (criteria: SubmittedFields): string => {
 	const clauses = Object.entries(criteria).map(([name, field]) => buildWhereCondition(name, field));

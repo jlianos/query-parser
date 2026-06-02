@@ -1,4 +1,4 @@
-import type { HandlerKind } from "./handlerKind.raw.model.ts";
+import type { HandlerKind } from "./handlerKind.raw.model";
 
 export type DataFactoryHandlerRaw = {
 	type: Extract<HandlerKind, "dataFactory">;

@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { menuTemRawMock } from "../mock-data/menuItem.mock.ts";
-import type { MenuItemModelRaw } from "../src/models/menu-item-raw-models/index.ts";
-import { transformMenuItemModel } from "../src/utils/menuItem.reviver.ts";
+import { menuTemRawMock } from "../mock-data/menuItem.mock";
+import type { MenuItemModelRaw } from "../src/models/menu-item-raw-models/index";
+import { transformMenuItemModel } from "../src/utils/menuItem.reviver";
 
 describe("transformMenuItemModel", () => {
 	it("transforms the raw menu item mock into a runtime menu item", () => {
